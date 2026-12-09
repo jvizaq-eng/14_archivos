@@ -73,7 +73,7 @@ void mostrarResultados(int cantPorCiclo[], int sumaPorCiclo[], int totalEstudian
     cout << "d. Promedio general de la Escuela Profesional: " << fixed << setprecision(2) << promGeneral;
 
     cout << "\ne. Estado academico:";
-    cout << "   - Aprobados (>= 11)   : " << aprobados << endl;
+    cout << "   - Aprobados (>= 11): " << aprobados << endl;
     cout << "   - Desaprobados (< 11) : " << desaprobados << endl;
 }
 
