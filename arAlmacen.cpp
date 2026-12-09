@@ -1,35 +1,53 @@
 #include <iostream>
 #include <fstream>
+#include <sstream>
 #include <string>
+#include <iomanip>
+
 using namespace std;
 
 int main() {
-    ofstream archivo("stock.txt", ios::out);
-    string codigo;
+    string linea, codigo, txtMin, txtAct, txtPrecio, proveedor;
     int nivelMin, nivelAct;
     double precio;
-    string nombre;
+    
+    int cantReposicion = 0;
+    double valorTotal = 0.0;
 
+    ifstream archivo("stock.txt");
     if (!archivo) {
         cout << "Error al abrir el archivo." << endl;
         return 1;
     }
 
-    cout << "-----CONTROL DE EXISTENCIAS-----" << endl;
-    cout << "Ingrese el codigo del articulo: "; cin >> codigo;
-    cout << "Nivel minimo de existencias: "; cin >> nivelMin;
-    cout << "Nivel Actual de existencias: "; cin >> nivelAct;
-    cout << "Ingrese el precio unitario: "; cin >> precio;
-    cout << "Nombre del proveedor: "; cin >> nombre;
+    cout << "CONTROL DE EXISTENCIAS DEL ALMACEN\n\n";
+    cout << left << setw(10) << "Codigo" << setw(10) << "Minimo" << setw(10) << "Actual" << setw(12) << "Precio" << setw(25) << "Proveedor" << "Observacion" << endl;
+    cout << string(82, '-') << endl;
 
-    archivo << codigo << "; " << nivelMin << "; " << nivelAct << "; " << precio << "; " << nombre << endl;
-    if (nivelAct < nivelMin) {
-        cout << "HACER PEDIDO." << endl;
+    while (getline(archivo, linea)) {
+        stringstream registro(linea);
+        
+        if (getline(registro, codigo, ';') && getline(registro, txtMin, ';') && getline(registro, txtAct, ';') && getline(registro, txtPrecio, ';') && getline(registro, proveedor)) {
+            nivelMin = stoi(txtMin);
+            nivelAct = stoi(txtAct);
+            precio = stod(txtPrecio);
+
+            cout << left << setw(10) << codigo << setw(10) << nivelMin << setw(10) << nivelAct << setw(12) << fixed << setprecision(2) << precio << setw(25) << proveedor;
+
+            if (nivelAct < nivelMin) {
+                cout << "HACER PEDIDO";
+                cantReposicion++;
+            } else {
+                cout << "-";
+            }
+            cout << endl;
+            valorTotal += (nivelAct * precio);
+        }
     }
-    cout << "Articulos que requieren reposicion:" << 
     archivo.close();
-    cout << "Datos almacenados correctamente." << endl;
-    
+
+    cout << string(82, '-') << endl;
+    cout << "Cantidad de articulos que requieren reposicion: " << cantReposicion << endl;
+    cout << "Valor total de las existencias del almacen: S/ " << fixed << setprecision(2) << valorTotal << endl;
     return 0;
 }
-
