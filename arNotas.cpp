@@ -85,9 +85,7 @@ int main() {
     int notaMaxima = -1, cantMaximos = 0;
     string codigosMaximos[100];
 
-    if (!procesarArchivo("notas.txt", cantPorCiclo, sumaPorCiclo, totalEstudiantes,
-                         sumaGeneral, aprobados, desaprobados, notaMaxima,
-                         codigosMaximos, cantMaximos)) {
+    if (!procesarArchivo("notas.txt", cantPorCiclo, sumaPorCiclo, totalEstudiantes, sumaGeneral, aprobados, desaprobados, notaMaxima, codigosMaximos, cantMaximos)) {
         cout << "Error al abrir el archivo notas.txt." << endl;
         return 1;
     }
